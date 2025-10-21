@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITU Course Schedule Planner</title>
+    <link rel="stylesheet" href="/src/css/themes.css">
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <link rel="stylesheet" href="/src/css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ITU Course Schedule Planner</h1>
+            <div class="theme-selector">
+                <label>Theme:</label>
+                <select id="themeSelect">
+                    <option value="dark-purple">Dark Purple</option>
+                    <option value="dark-blue">Dark Blue</option>
+                    <option value="dark-red">Dark Red</option>
+                    <option value="dark-green">Dark Green</option>
+                    <option value="dark-orange">Dark Orange</option>
+                    <option value="matrix">Matrix</option>
+                    <option value="monochrome">Monochrome</option>
+                    <option value="light-classic">Light Classic</option>
+                    <option value="light-blue">Light Blue</option>
+                    <option value="light-gray">Light Gray</option>
+                    <option value="light-green">Light Green</option>
+                    <option value="sepia">Sepia</option>
+                </select>
+            </div>
+        </header>
+        
+        <!-- Weekly Calendar -->
+        <div class="calendar-container">
+            <div class="calendar">
+                <div class="time-column">
+                    <div class="time-header">Time</div>
+                    <div class="time-slot">08:00</div>
+                    <div class="time-slot">09:00</div>
+                    <div class="time-slot">10:00</div>
+                    <div class="time-slot">11:00</div>
+                    <div class="time-slot">12:00</div>
+                    <div class="time-slot">13:00</div>
+                    <div class="time-slot">14:00</div>
+                    <div class="time-slot">15:00</div>
+                    <div class="time-slot">16:00</div>
+                    <div class="time-slot">17:00</div>
+                </div>
+                
+                <div class="day-column" data-day="Pazartesi">
+                    <div class="day-header">Monday</div>
+                    <div class="hour-slot" data-hour="8"></div>
+                    <div class="hour-slot" data-hour="9"></div>
+                    <div class="hour-slot" data-hour="10"></div>
+                    <div class="hour-slot" data-hour="11"></div>
+                    <div class="hour-slot" data-hour="12"></div>
+                    <div class="hour-slot" data-hour="13"></div>
+                    <div class="hour-slot" data-hour="14"></div>
+                    <div class="hour-slot" data-hour="15"></div>
+                    <div class="hour-slot" data-hour="16"></div>
+                    <div class="hour-slot" data-hour="17"></div>
+                </div>
+                
+                <div class="day-column" data-day="Salı">
+                    <div class="day-header">Tuesday</div>
+                    <div class="hour-slot" data-hour="8"></div>
+                    <div class="hour-slot" data-hour="9"></div>
+                    <div class="hour-slot" data-hour="10"></div>
+                    <div class="hour-slot" data-hour="11"></div>
+                    <div class="hour-slot" data-hour="12"></div>
+                    <div class="hour-slot" data-hour="13"></div>
+                    <div class="hour-slot" data-hour="14"></div>
+                    <div class="hour-slot" data-hour="15"></div>
+                    <div class="hour-slot" data-hour="16"></div>
+                    <div class="hour-slot" data-hour="17"></div>
+                </div>
+                
+                <div class="day-column" data-day="Çarşamba">
+                    <div class="day-header">Wednesday</div>
+                    <div class="hour-slot" data-hour="8"></div>
+                    <div class="hour-slot" data-hour="9"></div>
+                    <div class="hour-slot" data-hour="10"></div>
+                    <div class="hour-slot" data-hour="11"></div>
+                    <div class="hour-slot" data-hour="12"></div>
+                    <div class="hour-slot" data-hour="13"></div>
+                    <div class="hour-slot" data-hour="14"></div>
+                    <div class="hour-slot" data-hour="15"></div>
+                    <div class="hour-slot" data-hour="16"></div>
+                    <div class="hour-slot" data-hour="17"></div>
+                </div>
+                
+                <div class="day-column" data-day="Perşembe">
+                    <div class="day-header">Thursday</div>
+                    <div class="hour-slot" data-hour="8"></div>
+                    <div class="hour-slot" data-hour="9"></div>
+                    <div class="hour-slot" data-hour="10"></div>
+                    <div class="hour-slot" data-hour="11"></div>
+                    <div class="hour-slot" data-hour="12"></div>
+                    <div class="hour-slot" data-hour="13"></div>
+                    <div class="hour-slot" data-hour="14"></div>
+                    <div class="hour-slot" data-hour="15"></div>
+                    <div class="hour-slot" data-hour="16"></div>
+                    <div class="hour-slot" data-hour="17"></div>
+                </div>
+                
+                <div class="day-column" data-day="Cuma">
+                    <div class="day-header">Friday</div>
+                    <div class="hour-slot" data-hour="8"></div>
+                    <div class="hour-slot" data-hour="9"></div>
+                    <div class="hour-slot" data-hour="10"></div>
+                    <div class="hour-slot" data-hour="11"></div>
+                    <div class="hour-slot" data-hour="12"></div>
+                    <div class="hour-slot" data-hour="13"></div>
+                    <div class="hour-slot" data-hour="14"></div>
+                    <div class="hour-slot" data-hour="15"></div>
+                    <div class="hour-slot" data-hour="16"></div>
+                    <div class="hour-slot" data-hour="17"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CRN Input Section -->
+        <div class="input-section">
+            <div class="input-header">
+                <h2>Course CRN Input</h2>
+                <button class="clear-all-btn" onclick="clearAllCRNs()">Clear All</button>
+            </div>
+            <div class="input-grid">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+                <input type="text" class="crn-input" placeholder="Enter CRN">
+            </div>
+        </div>
+        
+        <!-- Selected Courses Information -->
+        <div class="courses-info">
+            <h2>Selected Courses</h2>
+            <div class="courses-list" id="coursesList">
+                <!-- Course items will be dynamically added here -->
+            </div>
+        </div>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <h2>Course Search</h2>
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search by course code, name, or instructor...">
+            </div>
+            <div class="search-results" id="searchResults" style="display: none;">
+                <!-- Search results will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load JavaScript modules in correct order -->
+    <script src="/src/js/storage.js"></script>
+    <script src="/src/js/themes.js"></script>
+    <script src="/src/js/calendar.js"></script>
+    <script src="/src/js/search.js"></script>
+    <script src="/src/js/app.js"></script>
+</body>
+</html>
